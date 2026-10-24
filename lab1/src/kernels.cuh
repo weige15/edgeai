@@ -44,6 +44,12 @@ static const KernelEntry kKernels[] = {
     {"reg2d_128x128x8_8x8", launch_reg2d<128, 128, 8, 8, 8>},  // 5
     {"reg2d_64x64x8_4x4", launch_reg2d<64, 64, 8, 4, 4>},      // 6
     {"reg2d_128x64x8_8x4", launch_reg2d<128, 64, 8, 8, 4>},    // 7
+    {"reg2d_128x128x16_8x8", launch_reg2d<128, 128, 16, 8, 8>},  // 8
+    {"reg2d_128x128x32_8x8", launch_reg2d<128, 128, 32, 8, 8>},  // 9
+    {"reg2d_128x128x8_4x4", launch_reg2d<128, 128, 8, 4, 4>},    // 10
+    {"custom_vec4", launch_vec4<128, 128, 16, 8, 8>},            // 11
+    {"custom_vec4_nobank", launch_vec4_nobank<128, 128, 16, 8, 8>},  // 12
+    {"custom_vec4_nobank_dbuf", launch_vec4_nobank_dbuf<128, 128, 16, 8, 8>},  // 13
 };
 
 // =============================================================================
@@ -58,4 +64,8 @@ static const KernelEntry kKernels[] = {
 // =============================================================================
 #define HAS_PART4_CHAIN 1
 static const std::vector<const char*> kPart4Chain = {
+    "reg2d_128x128x16_8x8",
+    "custom_vec4",
+    "custom_vec4_nobank",
+    "custom_vec4_nobank_dbuf",
 };

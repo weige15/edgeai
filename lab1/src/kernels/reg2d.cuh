@@ -35,11 +35,18 @@ __global__ void __launch_bounds__((BM / TM) * (BN / TN))
   const int tr = tid / (BN / TN), tc = tid % (BN / TN);
   float acc[TM][TN] = {};
   float ra[TM], rb[TN];
+  const int blockRow = blockIdx.y * BM, blockCol = blockIdx.x * BN;
   for (int k0 = 0; k0 < K; k0 += BK) {
-    // TODO(Part 3b): load the BM x BK tile of A into As (transposed) and the
-    // BK x BN tile of B into Bs. There are NT threads but BM*BK and BK*BN
-    // elements, so each thread must load several elements.
-
+    // Number each tile's elements row-major and stride through them NT apart,
+    // so a warp always takes consecutive elements (coalesced global reads).
+    for (int e = tid; e < BM * BK; e += NT) {
+      const int m = e / BK, k = e % BK;  // A tile is BM x BK
+      As[k][m] = A[(size_t)(blockRow + m) * K + (k0 + k)];  // transposed
+    }
+    for (int e = tid; e < BK * BN; e += NT) {
+      const int k = e / BN, n = e % BN;  // B tile is BK x BN
+      Bs[k][n] = B[(size_t)(k0 + k) * N + (blockCol + n)];
+    }
     __syncthreads();
     // GIVEN: outer product. Per k, each thread loads TM values of A and TN
     // values of B into registers and does TM*TN FMAs with them.
@@ -51,11 +58,17 @@ __global__ void __launch_bounds__((BM / TM) * (BN / TN))
     }
     __syncthreads();
   }
-  // TODO(Part 3b): write acc[i][j] to C:  C = alpha * acc + beta * C
+  for (int i = 0; i < TM; ++i) {
+    for (int j = 0; j < TN; ++j) {
+      const size_t idx =
+          (size_t)(blockRow + tr * TM + i) * N + (blockCol + tc * TN + j);
+      C[idx] = alpha * acc[i][j] + beta * C[idx];
+    }
+  }
 }
 
 // Set to true once your sgemm_reg2d works.
-constexpr bool kReg2DImplemented = false;
+constexpr bool kReg2DImplemented = true;
 
 template <int BM, int BN, int BK, int TM, int TN>
 bool launch_reg2d(int M, int N, int K, float alpha, const float* A,
