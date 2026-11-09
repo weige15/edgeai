@@ -223,3 +223,10 @@ __marimo__/
 
 # Compressed files
 **/*.zip
+
+# Lab 2
+lab2/envs/
+lab2/**/*.pth
+lab2/**/*.pt
+lab2/**/*.safetensors
+lab2/**/*.bin

@@ -1,0 +1,6 @@
+mode: adaptquant
+ppl: 14.7937
+weight_bits: 4.7095
+activation_bits: 5.1436
+effective_bit_rate: 4.9266
+exit=0 seconds=992

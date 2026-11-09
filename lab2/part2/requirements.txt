@@ -1,0 +1,11 @@
+# Base environment given by the course: Python 3.11, torch==2.5.1+cu121
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121
+transformers==4.57.1
+datasets==5.0.1
+accelerate==1.15.0
+tokenizers==0.22.2
+safetensors==0.8.0
+huggingface-hub==0.36.2
+numpy==2.4.6
+pyarrow==26.0.1

@@ -1,0 +1,6 @@
+mode: nvfp4
+ppl: 13.9080
+weight_bits: 4.5000
+activation_bits: 4.5000
+effective_bit_rate: 4.5000
+exit=0 seconds=507

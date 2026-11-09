@@ -1,0 +1,6 @@
+mode: mxfp4
+ppl: 19.1492
+weight_bits: 4.2500
+activation_bits: 4.2500
+effective_bit_rate: 4.2500
+exit=0 seconds=492

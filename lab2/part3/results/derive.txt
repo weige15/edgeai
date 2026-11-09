@@ -1,0 +1,55 @@
+{
+ "weight": {
+  "q_proj": 2.1,
+  "k_proj": 2.08,
+  "v_proj": 1.98,
+  "o_proj": 2.12,
+  "gate_proj": 2.0,
+  "up_proj": 2.0,
+  "down_proj": 2.14
+ },
+ "activation": {
+  "q_proj": 2.16,
+  "k_proj": 2.18,
+  "v_proj": 2.18,
+  "o_proj": 2.22,
+  "gate_proj": 1.92,
+  "up_proj": 2.06,
+  "down_proj": 2.76
+ },
+ "meta": {
+  "reference_model": "Qwen/Qwen2.5-3B",
+  "corpus": "WikiText-2 raw train, first 2048 tokens (one sequence)",
+  "target_bits": 5.2,
+  "reference_activation_bits": 5.6353,
+  "reference_weight_bits": 4.7593,
+  "weight_bits_target": 4.7647,
+  "weight_slack_db": 1.5903,
+  "infeasible_types": {
+   "weight": [],
+   "activation": []
+  },
+  "per_type_bits": {
+   "weight": {
+    "q_proj": 4.4918,
+    "k_proj": 4.6315,
+    "v_proj": 4.7371,
+    "o_proj": 4.4733,
+    "gate_proj": 4.9305,
+    "up_proj": 4.8176,
+    "down_proj": 4.6362
+   },
+   "activation": {
+    "q_proj": 5.6557,
+    "k_proj": 5.627,
+    "v_proj": 5.627,
+    "o_proj": 5.5455,
+    "gate_proj": 5.5021,
+    "up_proj": 5.2262,
+    "down_proj": 5.7521
+   }
+  },
+  "cap_means_never_promote": 99.0,
+  "seconds": 52.9
+ }
+}
